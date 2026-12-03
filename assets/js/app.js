@@ -23,7 +23,7 @@ function projectCard(p, i) {
       <div class="frame project__frame">
         <div class="frame__bar" aria-hidden="true"><span class="frame__dots"><i></i><i></i><i></i></span><span class="frame__url">${esc(p.url)}</span></div>
         <div class="frame__media" data-placeholder="${esc(p.title)}">
-          <img src="${img("desktop")}" width="1440" height="900" alt="Tela inicial do ${esc(p.title)} no computador" loading="lazy" decoding="async">
+          <img src="${img("desktop")}" width="1440" height="900" alt="Tela do ${esc(p.title)} no computador" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="phone project__phone" data-placeholder="${esc(p.title)}">
