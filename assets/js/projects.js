@@ -1,5 +1,5 @@
 // Projetos em destaque. Para adicionar um, copie um objeto e ponha as imagens em assets/img/projects/.
-// Imagens: <slug>-desktop.webp (1440×900) e <slug>-mobile.webp (390×844).
+// Imagens: <slug>-desktop.webp (16:10) e <slug>-mobile.webp (390×844). Sem versão mobile: webOnly: true.
 export const projects = [
   {
     slug: "tomaz",
@@ -44,7 +44,7 @@ export const projects = [
     kind: "Projeto acadêmico · Minha parte: API e infraestrutura",
     year: "2026",
     summary:
-      "Marketplace em que vendedores publicam produtos em lojas próprias e compradores os encontram em um catálogo único. Projeto final de Desenvolvimento de Software 4 na Jala University, feito em grupo.",
+      "Marketplace de eletrônicos recondicionados: lojas parceiras publicam produtos e compradores os encontram em um catálogo único. Projeto final de Desenvolvimento de Software 4 na Jala University, feito em grupo.",
     highlights: [
       "API REST em Node.js com Clean Architecture e especificação OpenAPI 3.1",
       "Login com Keycloak (OpenID Connect) e papéis de comprador, vendedor e admin",
@@ -54,6 +54,7 @@ export const projects = [
     stack: ["Node.js", "PostgreSQL", "Keycloak", "Docker", "nginx", "GitLab CI"],
     links: {},
     url: "qatu · ambiente local",
+    webOnly: true, // só versão web: sem mockup de celular
   },
 ];
 

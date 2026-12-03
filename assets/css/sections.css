@@ -176,6 +176,8 @@
   .project__phone { right: 0; bottom: 0; }
   .project:nth-child(even) .project__phone { right: auto; left: 0; }
   .project__visual:hover .project__frame { transform: translateY(-6px); }
+  .project__visual--solo { padding-bottom: 0; }
+  .project__visual--solo .project__frame { width: 100%; }
 
   .project__head { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
   .project__num {

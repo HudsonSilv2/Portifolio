@@ -59,17 +59,20 @@ export function initMotion() {
     const img = card.querySelector(".frame__media img");
     const info = card.querySelectorAll(".project__info > *");
 
-    gsap
+    const intro = gsap
       .timeline({ scrollTrigger: { trigger: card, start: "top 78%", once: true }, defaults: { ease: "expo.out" } })
       .fromTo(frame, { clipPath: "inset(12% 12% 12% 12% round 10px)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0% round 10px)", opacity: 1, duration: 1.4 })
-      .from(phone, { y: 80, opacity: 0, duration: 1.2 }, 0.25)
       .from(info, { y: 24, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.15);
 
-    // parallax: celular sobe mais rápido, screenshot rola por dentro da moldura
-    gsap.fromTo(phone, { yPercent: 10 }, {
-      yPercent: -10, ease: "none",
-      scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
-    });
+    // projetos só web (webOnly) não têm celular
+    if (phone) {
+      intro.from(phone, { y: 80, opacity: 0, duration: 1.2 }, 0.25);
+      // parallax: celular sobe mais rápido, screenshot rola por dentro da moldura
+      gsap.fromTo(phone, { yPercent: 10 }, {
+        yPercent: -10, ease: "none",
+        scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
+      });
+    }
     if (img) {
       gsap.fromTo(img, { yPercent: 0 }, {
         yPercent: -12, ease: "none",
