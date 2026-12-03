@@ -75,9 +75,13 @@ function initMenu() {
   const nav = document.getElementById("nav");
   if (!btn || !nav) return;
   const set = (open) => {
+    const wasOpen = btn.getAttribute("aria-expanded") === "true";
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     document.body.classList.toggle("menu-open", open);
+    // teclado: ao abrir, foco no primeiro link; ao fechar com o foco lá dentro, volta para o botão
+    if (open && !wasOpen) nav.querySelector("a")?.focus({ preventScroll: true });
+    if (!open && nav.contains(document.activeElement)) btn.focus({ preventScroll: true });
   };
   btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });

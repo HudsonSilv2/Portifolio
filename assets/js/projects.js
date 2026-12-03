@@ -53,7 +53,7 @@ export const projects = [
     ],
     stack: ["Node.js", "PostgreSQL", "Keycloak", "Docker", "nginx", "GitLab CI"],
     links: {},
-    url: "localhost:8443",
+    url: "qatu · ambiente local",
   },
 ];
 

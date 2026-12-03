@@ -200,8 +200,8 @@
     position: absolute; inset: 0; display: grid; place-items: center;
     font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--faint); text-align: center; padding: 1rem;
   }
-  .phone.is-missing::after { color: #888; font-size: 10px; }
-  .phone.is-missing { background: #1b1b1b; }
+  /* sem print mobile: o celular some em vez de virar um bloco vazio */
+  .phone.is-missing { display: none; }
 
   @media (max-width: 899px) {
     .project { grid-template-columns: 1fr; gap: var(--space-6); }
