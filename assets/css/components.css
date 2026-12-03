@@ -1,0 +1,157 @@
+@layer components {
+  /* ---------- eyebrow / rótulo técnico ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .eyebrow__num { color: var(--accent); }
+
+  /* ---------- botões ---------- */
+  .btn {
+    --_bg: transparent;
+    --_fg: var(--fg);
+    --_bd: var(--fg);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    padding: 0 var(--space-5);
+    border: 1px solid var(--_bd);
+    border-radius: 999px;
+    background: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: translateY(101%);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn:hover, .btn:focus-visible { color: #fff; border-color: var(--accent); }
+  .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+  .btn svg { width: 16px; height: 16px; flex: none; transition: transform 0.35s var(--ease-out); }
+  .btn:hover svg { transform: translateX(3px); }
+
+  .btn--primary { --_bg: var(--fg); --_fg: #fff; --_bd: var(--fg); }
+  .btn--sm { min-height: 40px; padding: 0 var(--space-4); font-size: var(--fs-xs); }
+
+  /* ---------- tag de stack ---------- */
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    color: var(--muted);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+
+  /* ---------- status com ponto pulsando ---------- */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .status__dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #1f9d55;
+    box-shadow: 0 0 0 0 rgb(31 157 85 / 0.5);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% { box-shadow: 0 0 0 8px rgb(31 157 85 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(31 157 85 / 0); }
+  }
+
+  /* ---------- link com seta ---------- */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.25s;
+  }
+  .link-arrow svg { width: 14px; height: 14px; transition: transform 0.3s var(--ease-out); }
+  .link-arrow:hover { color: var(--accent); }
+  .link-arrow:hover svg { transform: translate(2px, -2px); }
+
+  /* ---------- moldura de navegador para screenshots ---------- */
+  .frame {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.02), 0 24px 48px -24px rgb(0 0 0 / 0.18);
+  }
+  .frame__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 34px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--line);
+    background: #fbfbfb;
+  }
+  .frame__dots { display: flex; gap: 5px; }
+  .frame__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+  .frame__dots i:first-child { background: var(--accent); }
+  .frame__url {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    padding-right: 40px;
+  }
+  /* janela um pouco mais baixa que o print 16:10: a sobra na altura dá espaço ao parallax sem cortar as laterais */
+  .frame__media { position: relative; aspect-ratio: 16 / 9.2; overflow: hidden; background: var(--line); }
+  .frame__media img { width: 100%; height: auto; }
+
+  /* celular sobreposto */
+  .phone {
+    position: absolute;
+    width: 26%;
+    aspect-ratio: 390 / 844;
+    border: 6px solid var(--fg);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--fg);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.35);
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 15px; }
+}

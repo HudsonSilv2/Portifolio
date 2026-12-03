@@ -1,0 +1,75 @@
+@layer reset, base, layout, components, sections, utilities;
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* cor */
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --fg: #111111;
+  --muted: #5c5c5c;          /* 6.2:1 sobre --bg */
+  --faint: #8a8a8a;          /* só decorativo */
+  --line: #e2e2e2;
+  --line-strong: #cfcfcf;
+  --accent: #d22002;         /* vermelho Agile, 5.0:1 sobre --bg */
+  --accent-2: #f2541b;       /* laranja: hover e realce */
+  --accent-soft: #fbe5df;
+
+  /* tipo */
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  --fs-xl: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --fs-display: clamp(3.75rem, 0.5rem + 14vw, 9.5rem);
+
+  /* espaço */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --space-9: clamp(5rem, 3rem + 8vw, 10rem);
+
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --radius: 6px;
+  --header-h: 64px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
