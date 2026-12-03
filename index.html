@@ -1,172 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hudson - Portfólio</title>
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hudson Silva · Desenvolvedor Full Stack</title>
+  <meta name="description" content="Hudson Silva, desenvolvedor full stack em Natal/RN. Sistemas web para negócios reais, com foco em backend, dados e arquitetura. Disponível para freela, estágio e PJ remoto.">
+  <meta name="theme-color" content="#f7f7f7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hudson Silva · Desenvolvedor Full Stack">
+  <meta property="og:description" content="Sistemas web para negócios reais: Restaurante do Tomaz, StokOS e Qatu.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=2">
+  <link rel="stylesheet" href="assets/css/base.css?v=2">
+  <link rel="stylesheet" href="assets/css/components.css?v=2">
+  <link rel="stylesheet" href="assets/css/sections.css?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hudson Silva",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "address": { "@type": "PostalAddress", "addressLocality": "Natal", "addressRegion": "RN", "addressCountry": "BR" },
+    "alumniOf": "Jala University",
+    "sameAs": [
+      "https://github.com/HudsonSilv2",
+      "https://www.linkedin.com/in/hudson-silva-16b1982a0/",
+      "https://www.instagram.com/hudson_devweb/"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            <div class="logo">Hudson</div>
-            <ul class="nav-links">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="particles">
-            <!-- Particles serão geradas via JavaScript -->
+  <div class="bg-grid" aria-hidden="true"><div class="bg-grid__inner"><span></span><span></span><span></span><span></span></div></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a class="brand" href="#topo" aria-label="Hudson Silva, voltar ao topo">
+        <span class="brand__mark" aria-hidden="true">HS</span>
+        <span class="brand__name">Hudson Silva</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Seções">
+        <ul class="nav__list">
+          <li><a href="#projetos"><span class="mono">01</span> Projetos</a></li>
+          <li><a href="#experiencia"><span class="mono">02</span> Experiência</a></li>
+          <li><a href="#sobre"><span class="mono">03</span> Sobre</a></li>
+          <li><a href="#contato"><span class="mono">04</span> Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__end">
+        <span class="clock mono" aria-hidden="true">Natal <time id="clock">--:--</time></span>
+        <a class="btn btn--primary btn--sm" href="#contato">Falar comigo</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__meta">
+          <span class="eyebrow">Portfólio · 2026</span>
+          <span class="eyebrow">05°47′S 35°12′W · Natal, RN</span>
         </div>
-        <div class="hero-content">
-            <h1>Olá, eu sou Hudson</h1>
-            <p>Desenvolvedor | Designer | Criador</p>
-            <a href="#sobre" class="cta-button">Conheça meu trabalho</a>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span class="line__in">Hudson</span></span>
+          <span class="line"><span class="line__in">Silva<span class="accent">.</span></span></span>
+        </h1>
+
+        <div class="hero__grid">
+          <p class="hero__role reveal">
+            <span class="mono accent">// </span>Desenvolvedor Full Stack
+          </p>
+          <p class="hero__lead reveal">
+            Construo sistemas web para negócios reais, do banco de dados à interface. Meu foco é backend, modelagem de dados e arquitetura, com código organizado e fácil de manter.
+          </p>
+          <div class="hero__cta reveal">
+            <span class="status"><span class="status__dot" aria-hidden="true"></span>Disponível para freela, estágio e PJ remoto</span>
+            <div class="hero__buttons">
+              <a class="btn btn--primary" href="#projetos">Ver projetos
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </a>
+              <a class="btn" href="#contato">Falar comigo
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
+
+        <dl class="hero__facts reveal">
+          <div><dt class="eyebrow">Agora</dt><dd>Engenharia de Software · Jala University, 4º semestre</dd></div>
+          <div><dt class="eyebrow">Recente</dt><dd>Backend com PHP/Laravel na Geowellex</dd></div>
+          <div><dt class="eyebrow">Produto</dt><dd>StokOS, PDV e estoque em uso por clientes</dd></div>
+          <div><dt class="eyebrow">Desde</dt><dd>2018 programando, começando por Java</dd></div>
+        </dl>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track mono">
+          <span>PHP</span><i>/</i><span>Laravel</span><i>/</i><span>Node.js</span><i>/</i><span>React</span><i>/</i><span>TypeScript</span><i>/</i><span>PostgreSQL</span><i>/</i><span>Supabase</span><i>/</i><span>Docker</span><i>/</i><span>Keycloak</span><i>/</i><span>Java</span><i>/</i><span>Tailwind CSS</span><i>/</i><span>WebSockets</span><i>/</i>
+          <span>PHP</span><i>/</i><span>Laravel</span><i>/</i><span>Node.js</span><i>/</i><span>React</span><i>/</i><span>TypeScript</span><i>/</i><span>PostgreSQL</span><i>/</i><span>Supabase</span><i>/</i><span>Docker</span><i>/</i><span>Keycloak</span><i>/</i><span>Java</span><i>/</i><span>Tailwind CSS</span><i>/</i><span>WebSockets</span><i>/</i>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="sobre" class="section">
-        <div class="container">
-            <h2 class="section-title">Sobre Mim</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="profile-img">
-                        <img src="image/hudson.jpg" alt="Hudson">
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h3>Desenvolvedor Apaixonado por Tecnologia</h3>
-                    <p>Sou um profissional dedicado com experiência em desenvolvimento web, sempre buscando criar soluções inovadoras e funcionais. Minha paixão é transformar ideias em realidade através do código.</p>
-                    <p>Com forte background em tecnologias modernas, estou sempre aprendendo e me adaptando às novas tendências do mercado para entregar os melhores resultados aos meus clientes e projetos.</p>
-                    <p>Acredito que a combinação entre criatividade e técnica é fundamental para criar experiências digitais memoráveis e impactantes.</p>
-                </div>
-            </div>
+    <!-- ===================== PROJETOS ===================== -->
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="eyebrow__num">01</span> Projetos em destaque</span>
+          <h2 class="section-title reveal" id="projetos-title">Trabalho recente,<br><span class="muted">no ar e em uso.</span></h2>
+        </header>
+
+        <div class="projects" id="projects-root">
+          <!-- fallback sem JavaScript; app.js substitui pelos cards completos -->
+          <ul class="projects-fallback">
+            <li><a href="https://restaurantetomaz.com.br/">Restaurante do Tomaz</a>: site institucional de um restaurante em Rio do Fogo/RN.</li>
+            <li><a href="https://stok-os-page.vercel.app/">StokOS</a>: PDV e gestão de estoque mobile-first.</li>
+            <li>Qatu: marketplace acadêmico; minha parte foi API e infraestrutura.</li>
+          </ul>
         </div>
+
+        <div class="others">
+          <h3 class="eyebrow">Outros trabalhos</h3>
+          <ul class="others__list" id="others-root">
+            <li><a href="https://github.com/HudsonSilv2">Mais projetos no GitHub</a></li>
+          </ul>
+          <a class="link-arrow" href="https://github.com/HudsonSilv2" target="_blank" rel="noopener">Ver tudo no GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="habilidades" class="section">
-        <div class="container">
-            <h2 class="section-title">Habilidades</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🌐</div>
-                    <h3>Desenvolvimento Web</h3>
-                    <p>HTML, CSS, JavaScript, React, Node.js, Tailwind CSS</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🎨</div>
-                    <h3>Design UI/UX</h3>
-                    <p>Figma, Canva, Design Responsivo</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">📱</div>
-                    <h3>Mobile</h3>
-                    <p>Flutter</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🗄️</div>
-                    <h3>Backend</h3>
-                    <p>Java, Python, PHP, TypeScript</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔧</div>
-                    <h3>Databases</h3>
-                    <p>MySQL, PostgreSQL, MongoDB</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">📊</div>
-                    <h3>Frameworks</h3>
-                    <p>React, SpringBoot, Bootstrap</p>
-                </div>
+    <!-- ===================== EXPERIÊNCIA ===================== -->
+    <section class="section" id="experiencia" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="eyebrow__num">02</span> Experiência</span>
+          <h2 class="section-title reveal" id="exp-title">Onde eu venho<br><span class="muted">construindo.</span></h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__date mono">05/2026 — 10/2026</span>
+            <div class="timeline__body">
+              <h3>Geowellex <span class="muted">· Desenvolvimento backend com PHP/Laravel</span></h3>
+              <ul>
+                <li>Análise da comunicação HTTP entre uma aplicação Laravel e um serviço TaskManager, incluindo troca de informações e consulta de estados de execução.</li>
+                <li>Fluxos de atualização em tempo real com Laravel Reverb e WebSockets, separando a transmissão de logs dos eventos de estado do scheduler.</li>
+                <li>Estudo da gestão de tarefas periódicas e instâncias ativas: fonte de verdade, responsabilidades e observabilidade.</li>
+              </ul>
+              <div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Reverb</span><span class="tag">WebSockets</span></div>
             </div>
-        </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__date mono">2022 — hoje</span>
+            <div class="timeline__body">
+              <h3>Freelancer <span class="muted">· Desenvolvimento web e design</span></h3>
+              <ul>
+                <li>Aplicações e interfaces responsivas com React, JavaScript, HTML e CSS, com foco em usabilidade e desempenho.</li>
+                <li>Sites para negócios locais, como o Restaurante do Tomaz, e criação visual para web.</li>
+              </ul>
+              <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span></div>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__date mono">2018 — hoje</span>
+            <div class="timeline__body">
+              <h3>Projetos independentes e acadêmicos</h3>
+              <ul>
+                <li>Comecei com plugins para jogos em Java e segui para projetos de Engenharia de Software com práticas colaborativas: Scrum, revisão de código e CI.</li>
+              </ul>
+              <div class="tags"><span class="tag">Java</span><span class="tag">Git</span><span class="tag">Scrum</span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projetos" class="section">
-        <div class="container">
-            <h2 class="section-title">Projetos</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img class="project-img" src="image/image.png" alt="Projeto 1">
-                    </div>
-                    <div class="project-content">
-                        <h3>Projeto 1</h3>
-                        <p>Descrição do projeto, tecnologias utilizadas e principais funcionalidades implementadas.</p>
-                        <a href="https://github.com/HudsonSilv2/Delivery-Template" class="project-link">Ver projeto →</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="image/image.png" alt="Projeto 2">
-                    </div>
-                    <div class="project-content">
-                        <h3>Projeto 2</h3>
-                        <p>Descrição do projeto, tecnologias utilizadas e principais funcionalidades implementadas.</p>
-                        <a href="#" class="project-link">Ver projeto →</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">🎯</div>
-                    <div class="project-content">
-                        <h3>Projeto 3</h3>
-                        <p>Descrição do projeto, tecnologias utilizadas e principais funcionalidades implementadas.</p>
-                        <a href="#" class="project-link">Ver projeto →</a>
-                    </div>
-                </div>
-            </div>
+    <!-- ===================== SOBRE + STACK ===================== -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="eyebrow__num">03</span> Sobre</span>
+          <h2 class="section-title reveal" id="sobre-title">Do problema<br><span class="muted">ao sistema no ar.</span></h2>
+        </header>
+
+        <div class="about">
+          <figure class="about__photo reveal">
+            <img src="assets/img/hudson.webp" width="360" height="360" alt="Foto de Hudson Silva" loading="lazy">
+            <figcaption class="mono">hudson.webp · Natal, RN</figcaption>
+          </figure>
+
+          <div class="about__text">
+            <p class="about__lead reveal">Sou estudante de Engenharia de Software na Jala University e desenvolvedor full stack. Comecei a programar em 2018, com Java, e fui ampliando para aplicações web, backend e bancos de dados.</p>
+            <p class="reveal">Gosto de transformar necessidades de negócio em sistemas úteis, bem estruturados e sustentáveis. Hoje me interessam produtos SaaS, automação de processos e soluções B2B, e estou estudando Kubernetes, Kotlin e React Native.</p>
+
+            <dl class="about__facts reveal">
+              <div><dt class="eyebrow">Formação</dt><dd>Bacharelado em Engenharia de Software<br><span class="muted">Jala University · 2025 — 2028</span></dd></div>
+              <div><dt class="eyebrow">Idiomas</dt><dd>Português nativo<br><span class="muted">Espanhol e inglês intermediários</span></dd></div>
+            </dl>
+          </div>
         </div>
+
+        <div class="stack" aria-labelledby="stack-title">
+          <h3 class="eyebrow" id="stack-title">Stack</h3>
+          <div class="stack__grid">
+            <div class="stack__col reveal">
+              <h4 class="mono">Backend</h4>
+              <ul><li>PHP · Laravel</li><li>Node.js</li><li>Java</li><li>Python · C#</li><li>APIs REST · WebSockets</li></ul>
+            </div>
+            <div class="stack__col reveal">
+              <h4 class="mono">Frontend</h4>
+              <ul><li>JavaScript · TypeScript</li><li>React</li><li>HTML · CSS</li><li>Tailwind CSS</li><li>GSAP</li></ul>
+            </div>
+            <div class="stack__col reveal">
+              <h4 class="mono">Dados e infra</h4>
+              <ul><li>PostgreSQL · SQL</li><li>MongoDB</li><li>Supabase</li><li>Docker · nginx</li><li>Git · GitHub · GitLab CI</li></ul>
+            </div>
+            <div class="stack__col stack__col--now reveal">
+              <h4 class="mono"><span class="accent">●</span> Estudando agora</h4>
+              <ul><li>Kubernetes</li><li>Kotlin</li><li>React Native</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contato" class="section">
-        <div class="container">
-            <h2 class="section-title">Contato</h2>
-            <div class="contact-content">
-                <p>Interessado em trabalhar juntos? Entre em contato!</p>
-                <form action="https://formsubmit.co/hudson.s19072006@gmail.com" method="POST" class="contact-form">
-                    <input type="text" name="name" placeholder="Seu nome" required>
-                    <input type="email" name="email" placeholder="Seu e-mail" required>
-                    <textarea name="message" placeholder="Sua mensagem" required></textarea>
-                    <button type="submit" class="submit-btn">Enviar</button>
-                </form>
-            </div>
-        </div>
-    </section>
+    <!-- ===================== CONTATO ===================== -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="eyebrow__num">04</span> Contato</span>
+          <h2 class="contact__title reveal" id="contato-title">Tem um projeto<br>ou uma vaga<span class="accent">?</span></h2>
+          <p class="contact__lead reveal">Respondo mais rápido pelo WhatsApp. Aberto a freela, estágio e PJ remoto.</p>
+        </header>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="social-links">
-                <a href="mailto:hudson.s19072006@gmail.com" target="_blank" title="E-mail">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/hudson-silva-16b1982a0/" target="_blank" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/HudsonSilv2" target="_blank" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.instagram.com/hudson_devweb/" target="_blank" title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
-            <p>&copy; 2025 HudsonSilv2. Todos os direitos reservados.</p>
-        </div>
-    </footer>
-    <script src="js/particles.js"></script>
-    <script src="js/main.js"></script>
+        <ul class="contact__list">
+          <li class="reveal"><a class="contact__row" href="https://wa.me/5584991639078" target="_blank" rel="noopener">
+            <span class="mono contact__label">WhatsApp</span><span class="contact__value">+55 84 99163-9078</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li class="reveal"><a class="contact__row" href="mailto:hudson.s19072006@gmail.com">
+            <span class="mono contact__label">E-mail</span><span class="contact__value">hudson.s19072006@gmail.com</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li class="reveal"><a class="contact__row" href="https://www.linkedin.com/in/hudson-silva-16b1982a0/" target="_blank" rel="noopener">
+            <span class="mono contact__label">LinkedIn</span><span class="contact__value">in/hudson-silva</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li class="reveal"><a class="contact__row" href="https://github.com/HudsonSilv2" target="_blank" rel="noopener">
+            <span class="mono contact__label">GitHub</span><span class="contact__value">HudsonSilv2</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li class="reveal"><a class="contact__row" href="https://www.instagram.com/hudson_devweb/" target="_blank" rel="noopener">
+            <span class="mono contact__label">Instagram</span><span class="contact__value">@hudson_devweb</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        </ul>
+
+        <a class="btn btn--primary contact__cv" href="assets/cv/hudson-silva-cv.pdf" download>
+          Baixar currículo (PDF)
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner mono">
+      <span>© 2026 Hudson Silva</span>
+      <span>Feito à mão com HTML, CSS e JS · sem framework</span>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js?v=2"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="assets/js/motion.js?v=2"></script>
 </body>
 </html>

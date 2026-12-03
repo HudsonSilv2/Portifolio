@@ -1,0 +1,15 @@
+# segredos e lixo
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# arquivos de agente (ficam só na máquina)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+AGENTS.md
+
+# workspace do executor
+.superpowers/
