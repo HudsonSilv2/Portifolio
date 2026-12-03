@@ -44,7 +44,7 @@ export const projects = [
     kind: "Projeto acadêmico · Minha parte: API e infraestrutura",
     year: "2026",
     summary:
-      "Marketplace de eletrônicos recondicionados: lojas parceiras publicam produtos e compradores os encontram em um catálogo único. Projeto final de Desenvolvimento de Software 4 na Jala University, feito em grupo.",
+      "Marketplace de aparelhos usados: vendedores aprovados publicam ofertas, compradores comparam, conversam com o vendedor antes de comprar e avaliam o que compraram. Projeto final de Desenvolvimento de Software 4 na Jala University, feito em grupo.",
     highlights: [
       "API REST em Node.js com Clean Architecture e especificação OpenAPI 3.1",
       "Login com Keycloak (OpenID Connect) e papéis de comprador, vendedor e admin",
@@ -55,6 +55,8 @@ export const projects = [
     links: {},
     url: "qatu · ambiente local",
     webOnly: true, // só versão web: sem mockup de celular
+    // segunda tela sobreposta no lugar do celular
+    secondary: { image: "catalogo", url: "qatu · produtos", alt: "Catálogo de produtos do Qatu com filtros" },
   },
 ];
 

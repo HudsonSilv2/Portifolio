@@ -178,6 +178,14 @@
   .project__visual:hover .project__frame { transform: translateY(-6px); }
   .project__visual--solo { padding-bottom: 0; }
   .project__visual--solo .project__frame { width: 100%; }
+  /* duas telas: a segunda fica sobreposta, no canto inferior */
+  .project__visual--duo { padding-bottom: 22%; }
+  .project__visual--duo .project__frame { width: 86%; }
+  .project__frame2 { position: absolute; right: 0; bottom: 0; width: 58%; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.3); }
+  .project__frame2 .frame__bar { height: 26px; }
+  .project__frame2 .frame__url { font-size: 10px; }
+  .project:nth-child(even) .project__visual--duo .project__frame { margin-left: auto; }
+  .project:nth-child(even) .project__frame2 { right: auto; left: 0; }
 
   .project__head { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
   .project__num {

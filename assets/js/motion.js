@@ -55,7 +55,7 @@ export function initMotion() {
   // ---------- projetos ----------
   gsap.utils.toArray(".project").forEach((card) => {
     const frame = card.querySelector(".project__frame");
-    const phone = card.querySelector(".project__phone");
+    const phone = card.querySelector(".project__phone, .project__frame2");
     const img = card.querySelector(".frame__media img");
     const info = card.querySelectorAll(".project__info > *");
 
@@ -75,7 +75,7 @@ export function initMotion() {
     }
     if (img) {
       gsap.fromTo(img, { yPercent: 0 }, {
-        yPercent: -12, ease: "none",
+        yPercent: -7, ease: "none",
         scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
       });
     }
