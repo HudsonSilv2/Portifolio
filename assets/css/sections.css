@@ -257,10 +257,8 @@
   .about__photo { position: relative; max-width: 360px; }
   .about__photo img {
     width: 100%; aspect-ratio: 1; object-fit: cover;
-    border-radius: var(--radius); filter: grayscale(1) contrast(1.05);
-    transition: filter 0.6s var(--ease-out);
+    border-radius: var(--radius);
   }
-  .about__photo:hover img { filter: none; }
   .about__photo::before {
     content: ""; position: absolute; inset: 12px -12px -12px 12px; z-index: -1;
     border: 1px solid var(--accent); border-radius: var(--radius);
