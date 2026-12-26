@@ -76,9 +76,13 @@
 
   /* só esconde quando o GSAP carregou de verdade (motion.js põe a classe) */
   .js-motion .reveal { opacity: 0; }
+  /* foco por teclado nunca cai num item ainda invisível */
+  .js-motion .reveal:focus-within { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* sem isto o menu ainda está oculto quando recebe o foco */
+  .nav, .nav * { transition: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

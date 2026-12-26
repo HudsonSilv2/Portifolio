@@ -10,12 +10,13 @@ function projectLinks(p) {
   const out = [];
   if (p.links.live) out.push(`<a class="link-arrow" href="${esc(p.links.live)}" target="_blank" rel="noopener">Ver site${ARROW_OUT}</a>`);
   if (p.links.code) out.push(`<a class="link-arrow" href="${esc(p.links.code)}" target="_blank" rel="noopener">Código${ARROW_OUT}</a>`);
-  if (!out.length) out.push('<span class="project__private mono">Repositório privado · código sob demanda</span>');
+  if (!out.length && p.showRepoNote !== false) out.push('<span class="project__private mono">Repositório privado · código sob demanda</span>');
   return out.join("");
 }
 
 function projectCard(p, i) {
   const n = String(i + 1).padStart(2, "0");
+  const links = projectLinks(p);
   const img = (v) => `assets/img/projects/${p.slug}-${v}.webp`;
   return `
   <article class="project" data-slug="${esc(p.slug)}">
@@ -27,7 +28,11 @@ function projectCard(p, i) {
         </div>
       </div>
       ${p.webOnly ? "" : `<div class="phone project__phone" data-placeholder="${esc(p.title)}">
-        <img src="${img("mobile")}" width="390" height="844" alt="${esc(p.title)} no celular" loading="lazy" decoding="async">
+        <div class="phone__body">
+          <div class="phone__screen" style="--status-bar: ${esc(p.statusBar || "#fff")}">
+            <img src="${img("mobile")}" width="390" height="794" alt="${esc(p.title)} no celular" loading="lazy" decoding="async">
+          </div>
+        </div>
       </div>`}
       ${p.webOnly && p.secondary ? `<div class="frame project__frame2">
         <div class="frame__bar" aria-hidden="true"><span class="frame__dots"><i></i><i></i><i></i></span><span class="frame__url">${esc(p.secondary.url)}</span></div>
@@ -45,7 +50,7 @@ function projectCard(p, i) {
       <p class="project__summary">${esc(p.summary)}</p>
       <ul class="project__list">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
       <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-      <div class="project__links">${projectLinks(p)}</div>
+      ${links ? `<div class="project__links">${links}</div>` : ""}
     </div>
   </article>`;
 }
@@ -63,16 +68,18 @@ export function renderProjects(root) {
 export function renderOthers(root) {
   if (!root) return;
   root.innerHTML = others
-    .map(
-      (o) => `
-    <li><a class="others__row" href="${esc(o.href)}" target="_blank" rel="noopener">
+    .map((o) => {
+      const tag = o.href ? "a" : "div";
+      const attrs = o.href ? ` href="${esc(o.href)}" target="_blank" rel="noopener"` : "";
+      return `
+    <li><${tag} class="others__row"${attrs}>
       <span class="mono others__year">${esc(o.year)}</span>
       <span class="others__title">${esc(o.title)}</span>
       <span class="others__desc">${esc(o.desc)}</span>
       <span class="mono others__stack">${esc(o.stack)}</span>
-      ${ARROW_OUT}
-    </a></li>`,
-    )
+      ${o.href ? ARROW_OUT : ""}
+    </${tag}></li>`;
+    })
     .join("");
 }
 

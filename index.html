@@ -14,10 +14,10 @@
 
   <link rel="preload" href="assets/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=7">
-  <link rel="stylesheet" href="assets/css/base.css?v=7">
-  <link rel="stylesheet" href="assets/css/components.css?v=7">
-  <link rel="stylesheet" href="assets/css/sections.css?v=7">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/sections.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -34,13 +34,13 @@
   }
   </script>
 </head>
-<body>
+<body id="topo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="bg-grid" aria-hidden="true"><div class="bg-grid__inner"><span></span><span></span><span></span><span></span></div></div>
 
   <!-- ===================== HEADER ===================== -->
-  <header class="header" id="topo">
+  <header class="header">
     <div class="container header__inner">
       <a class="brand" href="#topo" aria-label="Hudson Silva, voltar ao topo">
         <span class="brand__mark" aria-hidden="true">HS</span>
@@ -128,8 +128,11 @@
           <!-- fallback sem JavaScript; app.js substitui pelos cards completos -->
           <ul class="projects-fallback">
             <li><a href="https://restaurantetomaz.com.br/">Restaurante do Tomaz</a>: site institucional de um restaurante em Rio do Fogo/RN.</li>
-            <li><a href="https://stok-os-page.vercel.app/">StokOS</a>: PDV e gestão de estoque mobile-first.</li>
+            <li>StokOS: PDV e gestão de estoque mobile-first.</li>
             <li>Qatu: marketplace acadêmico; minha parte foi API e infraestrutura.</li>
+            <li>AGT Passeios: app de reservas para guias e vendedores de passeio.</li>
+            <li>Diárias: agenda para marcar os dias trabalhados e somar o total do mês.</li>
+            <li>AGT Fotos: vendas de pacotes de foto e comissão dos guias (em testes).</li>
           </ul>
         </div>
 
@@ -283,9 +286,9 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=7"></script>
+  <script type="module" src="assets/js/app.js?v=8"></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="assets/js/motion.js?v=7"></script>
+  <script type="module" src="assets/js/motion.js?v=8"></script>
 </body>
 </html>
