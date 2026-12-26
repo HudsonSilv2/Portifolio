@@ -63,16 +63,18 @@ export function renderProjects(root) {
 export function renderOthers(root) {
   if (!root) return;
   root.innerHTML = others
-    .map(
-      (o) => `
-    <li><a class="others__row" href="${esc(o.href)}" target="_blank" rel="noopener">
+    .map((o) => {
+      const tag = o.href ? "a" : "div";
+      const attrs = o.href ? ` href="${esc(o.href)}" target="_blank" rel="noopener"` : "";
+      return `
+    <li><${tag} class="others__row"${attrs}>
       <span class="mono others__year">${esc(o.year)}</span>
       <span class="others__title">${esc(o.title)}</span>
       <span class="others__desc">${esc(o.desc)}</span>
       <span class="mono others__stack">${esc(o.stack)}</span>
-      ${ARROW_OUT}
-    </a></li>`,
-    )
+      ${o.href ? ARROW_OUT : ""}
+    </${tag}></li>`;
+    })
     .join("");
 }
 

@@ -227,8 +227,8 @@
     position: relative; transition: padding 0.35s var(--ease-out), color 0.2s;
   }
   .others__row svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease-out); }
-  .others__row:hover { padding-left: var(--space-4); color: var(--accent); }
-  .others__row:hover svg { transform: translate(2px, -2px); }
+  a.others__row:hover { padding-left: var(--space-4); color: var(--accent); }
+  a.others__row:hover svg { transform: translate(2px, -2px); }
   .others__year, .others__stack { font-size: var(--fs-xs); color: var(--muted); }
   .others__title { font-weight: 500; font-size: var(--fs-md); }
   .others__desc { color: var(--muted); font-size: var(--fs-sm); }
