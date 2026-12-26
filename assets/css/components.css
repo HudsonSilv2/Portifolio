@@ -91,6 +91,7 @@
 
   /* ---------- link com seta ---------- */
   .link-arrow {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -102,6 +103,8 @@
     transition: color 0.25s;
   }
   .link-arrow svg { width: 14px; height: 14px; transition: transform 0.3s var(--ease-out); }
+  /* área de toque de 44px sem mudar o desenho do link */
+  .link-arrow::after, .footer a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
   .link-arrow:hover { color: var(--accent); }
   .link-arrow:hover svg { transform: translate(2px, -2px); }
 
@@ -142,16 +145,45 @@
   .frame__media { position: relative; aspect-ratio: 16 / 9.2; overflow: hidden; background: var(--line); }
   .frame__media img { width: 100%; height: auto; }
 
-  /* celular sobreposto */
+  /* celular sobreposto. Medidas em cqw (1% da largura do aparelho), para a borda e os cantos
+     manterem a proporção de um aparelho real em qualquer tamanho */
   .phone {
     position: absolute;
-    width: 26%;
-    aspect-ratio: 390 / 844;
-    border: 6px solid var(--fg);
-    border-radius: 22px;
-    overflow: hidden;
-    background: var(--fg);
-    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.35);
+    width: 25%;
+    aspect-ratio: 402 / 858;
+    container-type: inline-size;
   }
-  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 15px; }
+  .phone__body {
+    position: relative;
+    height: 100%;
+    padding: 2.6cqw;
+    border-radius: 16cqw;
+    background: #0b0b0c;
+    /* aro de metal: linha clara por fora, escura por dentro */
+    box-shadow:
+      inset 0 0 0 0.7cqw #8d8d92,
+      inset 0 0 0 1.1cqw #3a3a3d,
+      0 0 0 0.5px rgb(0 0 0 / 0.35),
+      0 2px 6px rgb(0 0 0 / 0.12),
+      0 28px 50px -18px rgb(0 0 0 / 0.38);
+  }
+  /* botões laterais */
+  .phone__body::before, .phone__body::after {
+    content: ""; position: absolute; z-index: -1; width: 1.4cqw; background: #77777c;
+  }
+  .phone__body::before { left: -0.8cqw; top: 25%; height: 7%; border-radius: 1cqw 0 0 1cqw; box-shadow: 0 19cqw 0 #77777c; }
+  .phone__body::after { right: -0.8cqw; top: 28%; height: 11%; border-radius: 0 1cqw 1cqw 0; }
+  .phone__screen {
+    position: relative;
+    height: 100%;
+    padding-top: 12.2cqw;
+    border-radius: 13.4cqw;
+    overflow: hidden;
+    background: var(--status-bar, #fff);
+  }
+  .phone__screen::before {
+    content: ""; position: absolute; top: 2.9cqw; left: 50%; width: 28cqw; height: 7.6cqw;
+    transform: translateX(-50%); border-radius: 99px; background: #0b0b0c;
+  }
+  .phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 }

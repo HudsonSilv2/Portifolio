@@ -1,5 +1,6 @@
 // Projetos em destaque. Para adicionar um, copie um objeto e ponha as imagens em assets/img/projects/.
-// Imagens: <slug>-desktop.webp (16:10) e <slug>-mobile.webp (390×844). Sem versão mobile: webOnly: true.
+// Imagens: <slug>-desktop.webp (16:10) e <slug>-mobile.webp (390×794). Sem versão mobile: webOnly: true.
+// statusBar: cor do topo da tela do celular, atrás da câmera. showRepoNote: false esconde o aviso de repositório privado.
 // Link de acesso (links.live) só em site público. Em "others", href é opcional.
 export const projects = [
   {
@@ -18,6 +19,7 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript", "GSAP", "Cloudflare"],
     links: { live: "https://restaurantetomaz.com.br/" },
     url: "restaurantetomaz.com.br",
+    statusBar: "#0a312f",
   },
   {
     slug: "stokos",
@@ -35,6 +37,7 @@ export const projects = [
     stack: ["React", "Tailwind CSS", "Supabase", "PostgreSQL", "Framer Motion"],
     links: { code: "https://github.com/HudsonSilv2/StokOS-Page" },
     url: "stokos · app",
+    statusBar: "#fefefe",
   },
   {
     slug: "qatu",
@@ -72,23 +75,26 @@ export const projects = [
     stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "PWA", "Docker"],
     links: {},
     url: "agt passeios · app",
+    statusBar: "#f4f1de",
   },
   {
-    slug: "pdv-recanto",
-    title: "PDV Recanto dos Coqueiros",
-    kind: "Cliente · Versão de teste",
+    slug: "diarias",
+    title: "Diárias",
+    kind: "App web",
     year: "2026",
     summary:
-      "Sistema de mesas, pedidos, cover artístico e caixa para uma churrascaria. Um notebook guarda tudo e os celulares da equipe usam pelo Wi-Fi do restaurante, sem depender de internet.",
+      "Agenda para quem trabalha por diária. Um toque marca o dia trabalhado, e o app soma na hora o total do mês e o acumulado.",
     highlights: [
-      "Pedidos impressos na cozinha e contas no caixa, com fila que espera a impressora voltar",
-      "Chave única por gravação, para um toque repetido não duplicar o pedido",
-      "Cópia automática do banco a cada 5 minutos, no notebook e no pendrive",
-      "Instalação no Windows e no Linux",
+      "Valor da diária por mês: mudar o preço não altera o histórico",
+      "Funciona sem cadastro, com os dados salvos só no aparelho",
+      "Backup em arquivo, para exportar e importar",
+      "Feito sem framework, com seis paletas de cor",
     ],
-    stack: ["Node.js", "SQLite", "JavaScript", "ESC/POS"],
+    stack: ["HTML", "CSS", "JavaScript", "localStorage"],
     links: {},
-    url: "pdv · rede local",
+    showRepoNote: false,
+    url: "diárias · app",
+    statusBar: "#3d9d63",
   },
   {
     slug: "agt-fotos",
@@ -106,6 +112,7 @@ export const projects = [
     stack: ["Python", "FastAPI", "PostgreSQL", "Supabase", "PWA", "Docker"],
     links: {},
     url: "agt fotos · app",
+    statusBar: "#f4f1de",
   },
 ];
 
@@ -114,12 +121,6 @@ export const others = [
     title: "Comissões dos Guias",
     desc: "App para restaurantes controlarem a comissão dos guias de turismo",
     stack: "JavaScript · PWA",
-    year: "2026",
-  },
-  {
-    title: "Diárias",
-    desc: "Agenda para marcar os dias trabalhados e somar o total do mês",
-    stack: "HTML · CSS · JavaScript",
     year: "2026",
   },
   {
